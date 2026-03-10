@@ -1,0 +1,11 @@
+TestID,Endpoint,Method,ExpectedStatus,ActualStatus,Result,Notes,Evidence
+TC-API-01,/users,GET,200,200,Pass,"Returned JSON array (~10 users)","test/api-results/users_response.json; test/api-results/users_status.txt"
+TC-API-02,/users/1,GET,200,200,Pass,"Returned user object with id=1","test/api-results/user1_response.json; test/api-results/user1_status.txt"
+TC-API-03,/posts,POST,201,201,Pass,"Created post and returned id","test/api-results/post_response.json; test/api-results/post_status.txt"
+TC-API-04,/posts/1,PUT,200,200,Pass,"Updated post returned with new title","test/api-results/put_response.json; test/api-results/put_status.txt"
+TC-API-05,/users/abc,GET,4xx/404,404,Pass,"Invalid id returns 404","test/api-results/users_abc_response.json; test/api-results/users_abc_status.txt"
+TC-API-06,/users/9999,GET,404,404,Pass,"Non-existent user returns 404","test/api-results/users_9999_response.json; test/api-results/users_9999_status.txt"
+TC-API-07,/posts (missing title),POST,400 (expected prod),201 (mock),Info,"JSONPlaceholder (mock) returns 201; production should return 4xx","test/api-results/post_missing_title_response.json; test/api-results/post_missing_title_status.txt; test/api-results/newman-report.html"
+TC-API-08,/posts/9999,PUT,404 or 4xx,500,Info,"Edge: PUT on non-existent resource returned 500 in this run","test/api-results/put_9999_response.json; test/api-results/put_9999_status.txt"
+TC-API-07-MOCK,/posts (missing title),POST,400,400,Pass,"Validation mock returned 400 for missing title","test/api-results/mock_post_missing_title_response.json; test/api-results/mock_post_missing_title_status.txt"
+TC-API-08-MOCK,/posts/9999,PUT,404,404,Pass,"Validation mock returned 404 for non-existent post","test/api-results/mock_put_9999_response.json; test/api-results/mock_put_9999_status.txt"

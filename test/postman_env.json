@@ -1,0 +1,12 @@
+{
+  "id": "api-mode-env",
+  "name": "API Mode Environment",
+  "values": [
+    {
+      "key": "api_mode",
+      "value": "mock",
+      "enabled": true
+    }
+  ],
+  "timestamp": 0
+}

@@ -20,5 +20,8 @@
   "description": "",
   "devDependencies": {
     "@playwright/test": "^1.58.2"
+  },
+  "dependencies": {
+    "newman-reporter-html": "^1.0.5"
   }
 }
